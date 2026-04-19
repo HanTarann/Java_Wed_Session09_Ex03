@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>RikkeiMall - Dark Mode</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <style>
+    body.dark { background-color: #121212; color: #fff; }
+    body.light { background-color: #f8f9fa; color: #000; }
+    .card.dark { background-color: #1e1e1e; border: 1px solid #333; }
+  </style>
+</head>
+<body th:class="${theme}">
+<div class="container mt-5">
+  <div class="card shadow p-5 text-center" th:classappend="${theme == 'dark' ? 'dark' : ''}">
+    <h1 class="text-danger font-weight-bold">RikkeiMall</h1>
+    <hr th:classappend="${theme == 'dark' ? 'bg-secondary' : ''}">
+
+    <p class="mb-4">Chế độ hiện tại: <b th:text="${theme}"></b></p>
+
+    <form th:action="@{/change-theme}" method="post">
+      <button name="userTheme" value="light" class="btn btn-outline-secondary"
+              th:disabled="${theme == 'light'}">Sáng</button>
+      <button name="userTheme" value="dark" class="btn btn-dark"
+              th:disabled="${theme == 'dark'}">Tối</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
